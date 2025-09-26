@@ -184,7 +184,7 @@ export default function BmiCalculator() {
                         Weight ({unit === 'metric' ? 'kg' : 'lb'})
                       </FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., 70" {...field} type="number" step="0.1" />
+                        <Input placeholder="e.g., 70" {...field} type="number" step="0.1" suppressHydrationWarning />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -202,7 +202,7 @@ export default function BmiCalculator() {
                           Height (cm)
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., 175" {...field} type="number" />
+                          <Input placeholder="e.g., 175" {...field} type="number" suppressHydrationWarning />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -220,7 +220,7 @@ export default function BmiCalculator() {
                             Height (ft)
                           </FormLabel>
                           <FormControl>
-                            <Input placeholder="ft" {...field} type="number" />
+                            <Input placeholder="ft" {...field} type="number" suppressHydrationWarning />
                           </FormControl>
                            <FormMessage />
                         </FormItem>
@@ -233,7 +233,7 @@ export default function BmiCalculator() {
                         <FormItem>
                           <FormLabel>&nbsp;</FormLabel> {/* for alignment */}
                           <FormControl>
-                            <Input placeholder="in" {...field} type="number" step="0.1" />
+                            <Input placeholder="in" {...field} type="number" step="0.1" suppressHydrationWarning />
                           </FormControl>
                            <FormMessage />
                         </FormItem>
@@ -243,7 +243,7 @@ export default function BmiCalculator() {
                 )}
               </div>
 
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
