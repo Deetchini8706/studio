@@ -104,14 +104,17 @@ export default function BmiCalculator() {
     try {
       const result = await generateBmiInterpretation({ bmi });
       setInterpretation(result.interpretation);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching BMI interpretation:', error);
       const category = getBmiCategory(bmi);
-      setInterpretation(
-        `Your BMI falls into the ${
-          category?.name || 'General'
-        } category. Please consult a healthcare provider for more information.`
-      );
+      let errorMessage = `Your BMI falls into the ${
+        category?.name || 'General'
+      } category. Please consult a healthcare provider for more information.`;
+      if (error.message && error.message.includes('GEMINI_API_KEY')) {
+        errorMessage =
+          'The AI-powered interpretation could not be generated. Please ensure your GEMINI_API_KEY is set in the .env file.';
+      }
+      setInterpretation(errorMessage);
     }
 
     setIsLoading(false);
