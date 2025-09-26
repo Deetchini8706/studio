@@ -110,7 +110,7 @@ export default function BmiCalculator() {
       let errorMessage = `Your BMI falls into the ${
         category?.name || 'General'
       } category. Please consult a healthcare provider for more information.`;
-      if (error.message && error.message.includes('GEMINI_API_KEY')) {
+      if (error.message && (error.message.includes('GEMINI_API_KEY') || error.message.includes('API key not valid'))) {
         errorMessage =
           'The AI-powered interpretation could not be generated. Please ensure your GEMINI_API_KEY is set in the .env file.';
       }

@@ -22,7 +22,16 @@ const BmiInterpretationOutputSchema = z.object({
 export type BmiInterpretationOutput = z.infer<typeof BmiInterpretationOutputSchema>;
 
 export async function generateBmiInterpretation(input: BmiInterpretationInput): Promise<BmiInterpretationOutput> {
-  return bmiInterpretationFlow(input);
+  try {
+    return await bmiInterpretationFlow(input);
+  } catch (error: any) {
+    console.error('Error in BMI interpretation flow:', error);
+    let errorMessage = 'An error occurred while generating the AI interpretation.';
+    if (error.message && (error.message.includes('API_KEY_INVALID') || error.message.includes('API key not valid'))) {
+      errorMessage = 'The AI-powered interpretation could not be generated because the API key is invalid. Please add a valid GEMINI_API_KEY to your .env file.';
+    }
+    return { interpretation: errorMessage };
+  }
 }
 
 const prompt = ai.definePrompt({
